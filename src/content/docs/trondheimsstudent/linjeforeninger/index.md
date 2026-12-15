@@ -6,8 +6,8 @@ title: "Linjeforeninger"
 
 Tilhørende info
 
-- Kontakte linjeforeningene? [Se epostlister her](https://online.ntnu.no/resourcecenter/mailinglists)
-- Er din linjeforening listet opp her? Send epost til kontakt@online.ntnu.no for oppdateringer
+- Kontakte linjeforeningene? [Se e-postlister her](/e-postlister/)
+- Er din linjeforening listet opp her? Send e-post til kontakt@online.ntnu.no for oppdateringer
 - Har dere kontor? [Les regler for rombruk og internhusleie](https://innsida.ntnu.no/web/guest/wiki/-/wiki/Norsk/Regler+for+bruk+av+arealer)
 - Trenger dere kontor? [Søk til NTNU sentralt om fristasjon for studentorganisasjon](https://innsida.ntnu.no/web/guest/wiki/-/wiki/Norsk/Lokaler+for+studentorganisasjoner+og+studentforeninger)
 - Merk at linjeforeninger og andre fakultetsspesifikke stud.org.er får areal dekket av sitt fakultet v/fakultetsdirektør
@@ -242,7 +242,7 @@ Arrangementer der linjeforeningene inviterer hverandre
     fendere.
 - **Grill:** [A/F Smørekoppen](http://www.smorekoppen.no), [BSF](http://bergstud.no), [Online](http://online.ntnu.no), [Omega](http://omega.ntnu.no)
 - **Hytter:** [BSF](http://bergstud.no), [Janus](http://org.ntnu.no/janus)
-- **Epostlister:** [Online](http://online.ntnu.no)
+- **E-postlister:** [Online](http://online.ntnu.no)
 - **Veteranbil til galla, med sjåfør:** [A/F Smørekoppen](http://www.smorekoppen.no)
 - **Fotograf til galla:** [A/F Smørekoppen](https://www.xn--smrekoppen-1cb.no/nettbutikk/?category=Tjenester)
 - **Kamerautstyr**: [Nabla](https://nabla.no/kamerautstyr/)
@@ -251,7 +251,7 @@ Arrangementer der linjeforeningene inviterer hverandre
 
 1.  Søk om ambulerende sjenkebevilling hos [Trondheim Kommune][]
 2.  Reserver passende undervisningsrom på [RomRes][]
-3.  Søk om å få gjennomføre arrangementet via epost til
+3.  Søk om å få gjennomføre arrangementet via e-post til
     byggsikring/adgangstjenesten. Ha med arrangementsbeskrivelse,
     rombekreftelse og bevilgning for ambulerende sjenkebevilling
 4.  Om alt går bra vil arrangementet kunne gjennomføres som planlagt og
@@ -265,11 +265,11 @@ Arrangementer der linjeforeningene inviterer hverandre
 ## Linjeforeningslederforumet
 
 Sent i 2011 begynte hovedstyret i Online med den nitidige jobben å samle
-inn statiske epostadresser for alle linjeforeningene på Gløshaugen. Den 26. oktober ble det foreslått på et hovedstyremøte å lage en epostliste
+inn statiske e-postadresser for alle linjeforeningene på Gløshaugen. Den 26. oktober ble det foreslått på et hovedstyremøte å lage en e-postliste
 kun for lederne av linjeforeningene på Gløshaugen. En knapp måned
 senere, 21.november, var listen et faktum og velkomstmail ble sendt ut
 av Onlines daværende leder, Michael Johansen. Det tok ikke lang tid før
-epostlisten var godt i bruk. Allerede 3. januar 2012 sendte Eirik Eia
+e-postlisten var godt i bruk. Allerede 3. januar 2012 sendte Eirik Eia
 Rye (leder, Emil) og Marcus Horn (phormand, A/F Smørekoppen) ut en
 invitasjon for å samle alle linjeforeningslederne i et felles forum. Tre
 måneder senere, den 13. mars, var alle linjeforeningslederne på
@@ -282,7 +282,7 @@ forskjellige linjeforeningene slik:
 
 - [Emil][] og [Smørekoppen][] har ansvaret for å kalle inn til møter.
 - [HC][], med [Omega][] som vara, har ansvaret for å ta med ølfond.
-- [Online][] har ansvaret for epostlisten og for å kalle inn til
+- [Online][] har ansvaret for e-postlisten og for å kalle inn til
   linjeledergrøt/linjelederpizza hver fredag i Hangaren/Kjelhuset.
 - [Abakus][] har ansvaret for å kalle inn til linjelederpils på
   Mikrobryggeriet/Daglighallen.
