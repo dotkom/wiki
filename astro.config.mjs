@@ -1,25 +1,6 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import { getSidebar } from "./sidebar/getSidebar";
 import starlightLinksValidator from "starlight-links-validator";
-
-// Removes any "meta" objects used to generate the sidebar
-const sanitizeSidebar = (nodes) => {
-  return nodes.reduce((acc, node) => {
-    const { meta, ...sanitizedNode } = node;
-
-    if (meta?.empty) {
-      return acc;
-    }
-
-    if (Array.isArray(sanitizedNode.items)) {
-      sanitizedNode.items = sanitizeSidebar(sanitizedNode.items);
-    }
-
-    acc.push(sanitizedNode);
-    return acc;
-  }, []);
-};
 
 // https://astro.build/config
 export default defineConfig({
@@ -110,8 +91,7 @@ export default defineConfig({
           },
         },
       ],
-      // Makes it so not everything is in one folder
-      sidebar: sanitizeSidebar(getSidebar()[0].items),
+      routeMiddleware: "./src/sidebar.ts",
       plugins: [
         starlightLinksValidator({
           errorOnRelativeLinks: false,

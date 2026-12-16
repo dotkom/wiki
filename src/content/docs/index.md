@@ -1,7 +1,5 @@
 ---
 title: "Online"
-child-directories-sort: "date"
-child-files-sort: "date"
 ---
 
 Online-wikien er et felles kunnskapsgrunnlag for medlemmer av linjeforeningen Online. Her samles informasjon om studiet, NTNU, komitéarbeid og interne prosesser og mye mer, i tillegg til ressurser som kan være nyttige gjennom hele studieløpet.
