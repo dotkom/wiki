@@ -50,19 +50,19 @@ Follow these steps to add a new page in the wiki:
 2. **Creating a page**
    - Create a page by adding a `.md` file inside the folder.
    - Add a front matter section at the top of your file:
-  
-        ```yaml
-        ---
-        title: "Insert Title"
-        ---
-        ```
+
+     ```yaml
+     ---
+     title: "Insert Title"
+     ---
+     ```
 
    - Fill in the desired content for the page.
 
 #### Editing pages
 
-  **Option 1:** Navigate to the folder containing the `.md` file you wish to edit. Open the file in your preferred text editor and make your changes.
-  **Option 2:** Visit the page in the wiki. At the bottom of the page, click on the `"Rediger side"`` option. This will redirect you to GitHub, where you can edit the page directly in your browser, eliminating the need for a source code editor.
+**Option 1:** Navigate to the folder containing the `.md` file you wish to edit. Open the file in your preferred text editor and make your changes.
+**Option 2:** Visit the page in the wiki. At the bottom of the page, click on the `"Rediger side"` option. This will redirect you to GitHub, where you can edit the page directly in your browser, eliminating the need for a source code editor.
 
 #### Delete pages
 
@@ -80,61 +80,50 @@ Follow these steps to add a picture or attachments to your wiki page:
    - Navigate to the `src/assets/images` folder and add your image file (`.png`, `.jpg`, `.jpeg`, `.gif`).
 2. **Add image to your page**
    - Link to your image in your page:
-  
-    ```markdown
-    ![Description](../../../assets/images/your-image.png)
-    ```
+
+   ```markdown
+   ![Description](../../../assets/images/your-image.png)
+   ```
 
 ##### Adding attachments
 
 1. **Add the attachment file to the repository**
    - Navigate to the `public/attachments` folder in the repository's root directory and add your attachment file (`.pdf`, `.xlsx`, `.zip`, etc.).
 2. **Link the attachment to your page**
-  
-    ```markdown
-    [Attachment 1](/attachments/your-attachment.pdf)
-    ```
+
+   ```markdown
+   [Attachment 1](/attachments/your-attachment.pdf)
+   ```
 
 ---
 
-## Information about frontmatter and sidebar
+## Sidebar and frontmatter
 
-This project uses a custom Astro sidebar, found in `/sidebar/getSiderbar.js`. It will always place any `index.md` or `index.mdx` on the top of a directory, followed by all subdirectories, followed by all files. Using sort options in the frontmatter, you can control the order inside the files and subdirectories, but not make files appear before subdirectories.
+Starlight builds the sidebar from `src/content/docs`. The [sidebar middleware](src/sidebar.ts) arranges those entries
+and keeps the previous and next links in the same order, and applies some custom logic of ours.
 
-The following frontmatter can be used in the `.md` files to control the sidebar (see `src/content.config.ts` for the full schema):
+The title frontmatter of a folder's `index.md` or `index.mdx` supplies its group's heading. If the index has content,
+it appears first, followed by subfolders and then the remaining pages. The empty pages are accessible at their URLs, but
+have no sidebar link.
 
-```
-- title: string
-- ... and other default Starlight frontmatter keys
-- date: string
-- child-directories-sort: "asc" | "desc" | "date"
-- child-files-sort: "asc" | "desc" | "date"
-- link: string (if this is set, the sidebar will link to this URL instead of the page)
-- child-directories-collapse-count: number
-- child-directories-collapse-label: string
-```
+- Starlight uses `title` for the link text. You can override it with `sidebar.label` or hide a page with
+  `sidebar.hidden: true`.
+- Pages with an explicit `sidebar.order` come first, lowest number first. Otherwise, pages sort by `date`, newest first,
+  then by filename.
+- Folders use settings in the index page's frontmatter for sorting.
+- You can set `link` to an external URL to send readers there from the sidebar. On an index page, it will replace the
+  whole group. See [Komitéwiki](src/content/docs/komitewiki.md) for an example that opens in a new tab.
 
-Notes:
+### Archives
 
-- `title` will be used as the title in the sidebar and on the page. The file name will be used as a fallback if no title is provided.
-  - If the file is `index.md` or `index.mdx`, the title will also be the name of the directory.
-- `date` should be parsable by `new Date()`
-- `child-directories-sort` will sort all directories in same directory, but **not** all subdirectories.
-- `child-files-sort` will sort all files in same directory **and** all files in all subdirectories.
-- `link` will make the sidebar link to the provided URL instead of the page itself. Any children will be hidden in the sidebar. The page and any children will still be accessible by URL.
-- `child-directories-collapse-count` will collapse the child directories shallowly so only the provided count of child directories are shown.
-- `child-directories-collapse-label` the label used for the collapsed child directories.
+Set `archive` in the frontmatter of a folder's index page to keep the three latest groups visible, and put older groups
+under a sidebar group named **Tidligere**. This does not change the URL of the page.
 
-### Special cases
-
-1. The top-level directory is not shown in the sidebar (`astro.config.mjs:69`)
-2. Any directory:
-    - who's path includes `motereferater-fra-hovedstyret/`
-    - AND where child items are sorted by date
-   
-   will have their child files grouped into "Høst" and "Vår". This does not alter any URLs. (`/sidebar/groupHsMeetings.js`)
-3. Any file:
-    - whos path includes `generalforsamlinger`
-    - AND matches the regex in `/sidebar/trimGeneralforsamlingerDirectoryLabel.js`
-    
-    will have `"Genfors "` trimmed from their title in the sidebar. (`/sidebar/trimGeneralforsamlingerDirectoryLabel.js`)
+- With `archive: meetings`, you should put meeting notes in separate year folders and add an unquoted date such as
+  `date: 2026-11-24` to each meeting page directly in the year folder.
+  - Years are ordered newest first.
+  - Meetings after July 15 appear under "Høst" (autumn), and meetings before or on July 15 appear under "Vår" (spring)
+  - Undated meetings appear under "Andre" (other) as a fallback.
+- With `archive: assemblies`, you put each general assembly in its own folder. You should set `date` on its index page. The group
+  heading omits the `"Genfors "` prefix, because it was redundant in the sidebar list. The page title and link keep it,
+  though.
