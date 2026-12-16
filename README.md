@@ -100,7 +100,7 @@ Follow these steps to add a picture or attachments to your wiki page:
 ## Sidebar and frontmatter
 
 Starlight builds the sidebar from `src/content/docs`. The [sidebar middleware](src/sidebar.ts) arranges those entries
-and keeps the previous and next links in the same order, and applies some custom logic of ours.
+and applies some custom logic of ours.
 
 The title frontmatter of a folder's `index.md` or `index.mdx` supplies its group's heading. If the index has content,
 it appears first, followed by subfolders and then the remaining pages. The empty pages are accessible at their URLs, but

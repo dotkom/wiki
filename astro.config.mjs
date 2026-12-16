@@ -22,7 +22,7 @@ export default defineConfig({
         light: "./src/assets/img/online_bla_o.svg",
         dark: "./src/assets/img/online_hvit_o.svg",
       },
-      lastUpdated: true,
+      pagination: false,
       customCss: ["./src/styles/custom.css"],
       editLink: { baseUrl: "https://github.com/dotkom/wiki/edit/main/" },
       social: [

@@ -206,25 +206,12 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
   const route = locals.starlightRoute;
   route.sidebar = organizeSidebar(route.sidebar);
 
-  const links = flattenLinks(route.sidebar);
-
-  for (const link of links) {
+  for (const link of flattenLinks(route.sidebar)) {
     const external = getPage(link)?.externalLink;
 
     if (external !== undefined) {
       link.href = external;
       link.isCurrent = false;
     }
-  }
-
-  // Starlight calculates pagination before middleware changes the sidebar order.
-  const current = links.findIndex((link) => link.isCurrent);
-
-  if (route.entry.data.prev === undefined) {
-    route.pagination.prev = links[current - 1];
-  }
-
-  if (route.entry.data.next === undefined) {
-    route.pagination.next = current === -1 ? undefined : links[current + 1];
   }
 });
